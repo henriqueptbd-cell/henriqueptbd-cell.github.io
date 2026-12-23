@@ -3,22 +3,54 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description"
-        content="Henrique G. Camargo — Desenvolvedor de Software em formação, com foco em JavaScript, React e Node.js.">
-
+        content="Henrique G. Camargo — Desenvolvedor Full-Stack & Front-End. Criador do StudioFy (em produção) e Product Owner do EcoPulse. React, TypeScript, Node.js e PostgreSQL.">
     <meta name="author" content="Henrique G. Camargo">
+    <meta name="theme-color" content="#090d16">
+    <title>Henrique G. Camargo | Front-End & Full-Stack</title>
 
-    <title>Henrique G. Camargo | Desenvolvedor de Software</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
 
     <style>
         /* =====================================================
-           RESET
+           TOKENS — ARCHITECTURAL DARK CRAFT
         ===================================================== */
+        :root {
+            --bg: #090d16;
+            --bg-elevated: #0f1623;
+            --bg-card: rgba(15, 22, 35, 0.72);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-soft: #64748b;
+            --amber: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, 0.12);
+            --amber-glow: rgba(245, 158, 11, 0.25);
+            --blue: #38bdf8;
+            --blue-soft: rgba(56, 189, 248, 0.12);
+            --green: #34d399;
+            --green-soft: rgba(52, 211, 153, 0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --max-w: 1120px;
+        }
 
-        * {
+        /* =====================================================
+           RESET & BASE
+        ===================================================== */
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -26,21 +58,32 @@
 
         html {
             scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
-            font-family:
-                Inter,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                Roboto,
-                Arial,
-                sans-serif;
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-            background: #0b1120;
-            color: #e5e7eb;
-            line-height: 1.6;
+        /* Subtle architectural blueprint grid */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
         }
 
         a {
@@ -48,1921 +91,1145 @@
             text-decoration: none;
         }
 
-        img {
-            max-width: 100%;
-            display: block;
+        ul {
+            list-style: none;
         }
 
-        /* =====================================================
-           VARIABLES
-        ===================================================== */
-
-        :root {
-            --background: #0b1120;
-            --background-light: #111827;
-            --card: #111827;
-            --card-hover: #172033;
-
-            --text: #f9fafb;
-            --text-secondary: #9ca3af;
-
-            --primary: #60a5fa;
-            --primary-dark: #3b82f6;
-
-            --border: rgba(255, 255, 255, 0.08);
-
-            --max-width: 1120px;
+        button {
+            font-family: inherit;
+            cursor: pointer;
         }
 
-        /* =====================================================
-           CONTAINER
-        ===================================================== */
+        ::selection {
+            background: var(--amber-soft);
+            color: var(--amber);
+        }
 
         .container {
-            width: min(calc(100% - 40px),
-                    var(--max-width));
-
+            width: 100%;
+            max-width: var(--max-w);
             margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
         }
 
         /* =====================================================
-           HEADER
+           SCROLL PROGRESS BAR
         ===================================================== */
-
-        .header {
+        .scroll-progress {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--amber), var(--blue));
+            z-index: 100;
+            transition: width 0.08s linear;
+        }
 
-            z-index: 1000;
+        /* =====================================================
+           NAVBAR (GLASS)
+        ===================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            padding: 16px 0;
+            transition: background 0.3s var(--ease), border-color 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+            border-bottom: 1px solid transparent;
+        }
 
-            background: rgba(11, 17, 32, 0.75);
-
+        .navbar.scrolled {
+            background: rgba(9, 13, 22, 0.78);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-
-            border-bottom: 1px solid transparent;
-
-            transition:
-                background 0.3s ease,
-                border-color 0.3s ease,
-                box-shadow 0.3s ease;
+            border-bottom-color: var(--border);
         }
 
-        .header-scrolled {
-            background: rgba(11, 17, 32, 0.95);
-            border-color: var(--border);
-
-            box-shadow:
-                0 10px 30px rgba(0, 0, 0, 0.25);
-        }
-
-        .header-content {
-            height: 72px;
-
+        .nav-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 24px;
         }
 
         .logo {
-            font-size: 1.1rem;
+            font-family: var(--font-display);
             font-weight: 700;
-
+            font-size: 1.05rem;
             letter-spacing: -0.02em;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .logo span {
-            color: var(--primary);
+        .logo-mark {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            background: var(--amber);
+            box-shadow: 0 0 14px var(--amber-glow);
+            transform: rotate(45deg);
         }
 
-        .navigation {
+        .nav-links {
             display: flex;
             align-items: center;
             gap: 28px;
-        }
-
-        .navigation a {
-            color: var(--text-secondary);
-
             font-size: 0.9rem;
-            font-weight: 500;
-
-            transition:
-                color 0.2s ease;
+            color: var(--text-muted);
         }
 
-        .navigation a:hover {
+        .nav-links a {
+            position: relative;
+            transition: color 0.2s var(--ease);
+        }
+
+        .nav-links a:hover {
             color: var(--text);
         }
 
-        .menu-button {
-            display: none;
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 1px;
+            background: var(--amber);
+            transition: width 0.25s var(--ease);
+        }
 
-            border: 0;
-            background: transparent;
-
-            color: var(--text);
-
-            font-size: 1.6rem;
-
-            cursor: pointer;
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         /* =====================================================
            HERO
         ===================================================== */
-
         .hero {
+            position: relative;
             min-height: 100vh;
-
             display: flex;
             align-items: center;
-
-            padding-top: 72px;
-
-            background:
-                radial-gradient(circle at 80% 20%,
-                    rgba(59, 130, 246, 0.12),
-                    transparent 30%),
-                var(--background);
+            padding: 120px 0 88px;
+            z-index: 1;
         }
 
-        .hero-content {
-            display: grid;
+        .hero-glow {
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 70%);
+            filter: blur(40px);
+            pointer-events: none;
+            z-index: 0;
+        }
 
-            grid-template-columns:
-                minmax(0, 1.3fr) minmax(280px, 0.7fr);
-
-            gap: 70px;
-
+        .hero-badge {
+            display: inline-flex;
             align-items: center;
-        }
-
-        .hero-text {
-            max-width: 700px;
-        }
-
-        .eyebrow {
-            display: inline-block;
-
-            margin-bottom: 18px;
-
-            color: var(--primary);
-
-            font-size: 0.9rem;
-            font-weight: 600;
-
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.8rem,
-                    7vw,
-                    5.5rem);
-
-            line-height: 0.98;
-
-            letter-spacing: -0.06em;
-
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: rgba(15, 22, 35, 0.65);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--amber);
             margin-bottom: 24px;
         }
 
-        .hero h1 span {
-            color: var(--primary);
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 10px var(--green);
+            animation: pulse 2.2s infinite;
         }
 
-        .hero-role {
-            font-size: clamp(1.2rem,
-                    3vw,
-                    1.7rem);
-
-            color: var(--text-secondary);
-
-            margin-bottom: 20px;
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
         }
 
-        .hero-description {
-            max-width: 650px;
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4.4rem);
+            font-weight: 700;
+            line-height: 1.06;
+            letter-spacing: -0.035em;
+            max-width: 18ch;
+            margin-bottom: 22px;
+        }
 
-            color: var(--text-secondary);
+        .hero h1 .accent {
+            background: linear-gradient(120deg, var(--amber) 0%, #fbbf24 45%, var(--blue) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
 
-            font-size: 1.05rem;
+        .hero-subtitle {
+            font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+            color: var(--text-muted);
+            max-width: 60ch;
+            margin-bottom: 34px;
         }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
-
             gap: 14px;
-
-            margin-top: 32px;
+            margin-bottom: 56px;
         }
 
-        .button {
+        .btn {
             display: inline-flex;
-
             align-items: center;
-            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+            transition: transform 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+        }
 
-            padding: 12px 20px;
-
-            border-radius: 8px;
-
-            font-size: 0.9rem;
+        .btn-primary {
+            background: var(--amber);
+            color: #0b1120;
             font-weight: 600;
-
-            transition:
-                transform 0.2s ease,
-                background 0.2s ease,
-                border-color 0.2s ease;
         }
 
-        .button:hover {
+        .btn-primary:hover {
             transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px var(--amber-glow);
         }
 
-        .button-primary {
-            background: var(--primary-dark);
-            color: white;
-        }
-
-        .button-primary:hover {
-            background: #2563eb;
-        }
-
-        .button-secondary {
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.03);
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--border-strong);
             color: var(--text);
         }
 
-        .button-secondary:hover {
-            border-color: rgba(255, 255, 255, 0.18);
-            background: rgba(255, 255, 255, 0.06);
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: translateY(-2px);
         }
 
-        /* =====================================================
-           PROFILE
-        ===================================================== */
-
-        .profile-wrapper {
-            display: flex;
-            justify-content: center;
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            border-top: 1px solid var(--border);
+            padding-top: 28px;
         }
 
-        .profile-card {
-            width: 280px;
-
-            padding: 18px;
-
-            border-radius: 20px;
-
-            border: 1px solid var(--border);
-
-            background:
-                linear-gradient(145deg,
-                    rgba(255, 255, 255, 0.06),
-                    rgba(255, 255, 255, 0.02));
-
-            box-shadow:
-                0 30px 80px rgba(0, 0, 0, 0.3);
-        }
-
-        .profile-image {
-            width: 100%;
-            aspect-ratio: 1;
-
-            object-fit: cover;
-
-            border-radius: 14px;
-
-            background: #1f2937;
-        }
-
-        .profile-info {
-            padding: 18px 4px 4px;
-        }
-
-        .profile-info strong {
+        .metric-item strong {
             display: block;
-
-            font-size: 1rem;
-
-            margin-bottom: 4px;
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
         }
 
-        .profile-info span {
-            color: var(--text-secondary);
-
+        .metric-item span {
             font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         /* =====================================================
            SECTIONS
         ===================================================== */
-
         section {
-            scroll-margin-top: 90px;
-        }
-
-        .section {
-            padding: 110px 0;
-        }
-
-        .section-alt {
-            background: #0e1628;
+            padding: 92px 0;
+            position: relative;
+            z-index: 1;
         }
 
         .section-header {
-            max-width: 720px;
-
-            margin-bottom: 48px;
+            margin-bottom: 44px;
         }
 
-        .section-label {
-            display: block;
-
-            margin-bottom: 10px;
-
-            color: var(--primary);
-
-            font-size: 0.8rem;
-            font-weight: 700;
-
-            letter-spacing: 0.12em;
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
             text-transform: uppercase;
-        }
-
-        .section h2 {
-            font-size: clamp(2rem,
-                    5vw,
-                    3rem);
-
-            line-height: 1.1;
-
-            letter-spacing: -0.04em;
-
-            margin-bottom: 18px;
-        }
-
-        .section-intro {
-            color: var(--text-secondary);
-
-            font-size: 1.05rem;
-        }
-
-        /* =====================================================
-           ABOUT
-        ===================================================== */
-
-        .about-grid {
-            display: grid;
-
-            grid-template-columns:
-                1.4fr 0.6fr;
-
-            gap: 60px;
-        }
-
-        .about-text p {
-            color: var(--text-secondary);
-
-            margin-bottom: 18px;
-        }
-
-        .about-text strong {
-            color: var(--text);
-        }
-
-        .about-highlight {
-            padding: 28px;
-
-            border-left:
-                2px solid var(--primary);
-
-            background:
-                rgba(255, 255, 255, 0.025);
-        }
-
-        .about-highlight strong {
+            letter-spacing: 0.12em;
+            color: var(--amber);
+            margin-bottom: 10px;
             display: block;
-
-            font-size: 1.1rem;
-
-            margin-bottom: 12px;
         }
 
-        .about-highlight p {
-            color: var(--text-secondary);
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
 
-            font-size: 0.95rem;
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 60ch;
         }
 
         /* =====================================================
-           TECHNOLOGIES
+           FILTER TABS
         ===================================================== */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
 
-        .technology-grid {
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.25s var(--ease);
+        }
+
+        .filter-btn:hover {
+            color: var(--text);
+            border-color: var(--border-strong);
+        }
+
+        .filter-btn.active {
+            background: var(--amber-soft);
+            border-color: rgba(245, 158, 11, 0.45);
+            color: var(--amber);
+        }
+
+        /* =====================================================
+           BENTO PROJECT GRID + SPOTLIGHT
+        ===================================================== */
+        .projects-grid {
             display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
+            grid-template-columns: repeat(12, 1fr);
             gap: 20px;
         }
 
-        .technology-card {
-            padding: 26px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 12px;
-
-            background: var(--card);
-        }
-
-        .technology-card h3 {
-            margin-bottom: 16px;
-
-            font-size: 1.05rem;
-        }
-
-        .technology-list {
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 8px;
-        }
-
-        .technology-tag {
-            padding: 6px 10px;
-
-            border-radius: 6px;
-
-            background:
-                rgba(96, 165, 250, 0.08);
-
-            border:
-                1px solid rgba(96, 165, 250, 0.12);
-
-            color: #bfdbfe;
-
-            font-size: 0.8rem;
-        }
-
-        /* =====================================================
-           PROJECTS
-        ===================================================== */
-
-        .projects {
-            display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
-            gap: 24px;
-        }
-
         .project-card {
+            grid-column: span 6;
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
             display: flex;
             flex-direction: column;
+            gap: 14px;
+            overflow: hidden;
+            transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), opacity 0.3s var(--ease);
+        }
 
-            padding: 30px;
+        .project-card.featured {
+            grid-column: span 12;
+            padding: 36px;
+            background: linear-gradient(135deg, rgba(15, 22, 35, 0.92), rgba(245, 158, 11, 0.04));
+            border-color: rgba(245, 158, 11, 0.24);
+        }
 
-            border:
-                1px solid var(--border);
+        .project-card.hidden {
+            display: none;
+        }
 
-            border-radius: 14px;
-
-            background: var(--card);
-
-            transition:
-                transform 0.25s ease,
-                background 0.25s ease,
-                border-color 0.25s ease;
+        /* Hover spotlight overlay driven by JS CSS vars */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 158, 11, 0.09), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.35s var(--ease);
+            pointer-events: none;
         }
 
         .project-card:hover {
-            transform: translateY(-5px);
-
-            background: var(--card-hover);
-
-            border-color:
-                rgba(96, 165, 250, 0.22);
+            transform: translateY(-4px);
+            border-color: var(--border-strong);
         }
 
-        .project-type {
-            margin-bottom: 12px;
+        .project-card:hover::before {
+            opacity: 1;
+        }
 
-            color: var(--primary);
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
 
-            font-size: 0.75rem;
-            font-weight: 700;
+        .pill {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+            border: 1px solid transparent;
+        }
 
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+        .pill-prod {
+            background: var(--green-soft);
+            color: var(--green);
+            border-color: rgba(52, 211, 153, 0.3);
+        }
+
+        .pill-prof {
+            background: var(--amber-soft);
+            color: var(--amber);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .pill-acad {
+            background: var(--blue-soft);
+            color: var(--blue);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .pill-pers {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            border-color: var(--border);
         }
 
         .project-card h3 {
-            font-size: 1.45rem;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
 
-            margin-bottom: 12px;
+        .project-card.featured h3 {
+            font-size: clamp(1.6rem, 2.6vw, 2.1rem);
         }
 
         .project-card p {
-            color: var(--text-secondary);
-
-            font-size: 0.92rem;
-
-            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 0.96rem;
         }
 
-        .project-stack {
+        .tags {
             display: flex;
-
             flex-wrap: wrap;
-
-            gap: 7px;
-
-            margin-bottom: 24px;
+            gap: 8px;
+            margin-top: 4px;
         }
 
-        .project-stack span {
-            color: #cbd5e1;
-
+        .tags li {
+            font-family: var(--font-mono);
             font-size: 0.75rem;
-
-            padding: 4px 8px;
-
-            border-radius: 5px;
-
-            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--border);
         }
 
-        .project-links {
+        .card-links {
             display: flex;
-
-            gap: 18px;
-
+            flex-wrap: wrap;
+            gap: 16px;
             margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            font-weight: 500;
         }
 
-        .project-links a {
-            color: var(--primary);
-
-            font-size: 0.85rem;
-            font-weight: 600;
+        .card-links a {
+            color: var(--amber);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: gap 0.2s var(--ease), opacity 0.2s var(--ease);
         }
 
-        .project-links a:hover {
-            text-decoration: underline;
+        .card-links a:hover {
+            gap: 8px;
+        }
+
+        .card-links a.secondary-link {
+            color: var(--text-muted);
+        }
+
+        .card-links a.secondary-link:hover {
+            color: var(--text);
         }
 
         /* =====================================================
-           EXPERIENCE
+           TIMELINE (DO PLANEJAMENTO AO CÓDIGO)
         ===================================================== */
-
         .timeline {
             position: relative;
-
-            max-width: 850px;
-
-            border-left:
-                1px solid var(--border);
-
-            margin-left: 10px;
+            display: grid;
+            gap: 28px;
+            padding-left: 32px;
+            border-left: 1px solid var(--border-strong);
         }
 
         .timeline-item {
             position: relative;
-
-            padding:
-                0 0 50px 35px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
         }
 
-        .timeline-item:last-child {
-            padding-bottom: 0;
+        .timeline-item:hover {
+            border-color: rgba(245, 158, 11, 0.35);
+            transform: translateX(4px);
         }
 
         .timeline-item::before {
-            content: "";
-
+            content: '';
             position: absolute;
-
-            left: -5px;
-            top: 5px;
-
-            width: 9px;
-            height: 9px;
-
+            left: -38px;
+            top: 28px;
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
-
-            background: var(--primary);
-
-            box-shadow:
-                0 0 0 5px var(--background);
+            background: var(--bg);
+            border: 2px solid var(--amber);
+            box-shadow: 0 0 12px var(--amber-glow);
         }
 
-        .section-alt .timeline-item::before {
-            box-shadow:
-                0 0 0 5px #0e1628;
-        }
-
-        .timeline-date {
-            color: var(--primary);
-
-            font-size: 0.8rem;
-            font-weight: 600;
-
-            margin-bottom: 7px;
+        .timeline-year {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--amber);
+            margin-bottom: 6px;
+            display: block;
         }
 
         .timeline-item h3 {
-            font-size: 1.25rem;
-
-            margin-bottom: 4px;
-        }
-
-        .timeline-role {
-            color: var(--text-secondary);
-
-            font-size: 0.9rem;
-
-            margin-bottom: 12px;
-        }
-
-        .timeline-item p {
-            color: var(--text-secondary);
-
-            font-size: 0.92rem;
-        }
-
-        /* =====================================================
-           EDUCATION
-        ===================================================== */
-
-        .education-card {
-            max-width: 800px;
-
-            padding: 30px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 14px;
-
-            background: var(--card);
-        }
-
-        .education-card h3 {
-            font-size: 1.3rem;
-
+            font-family: var(--font-display);
+            font-size: 1.2rem;
             margin-bottom: 6px;
         }
 
-        .education-card .institution {
-            color: var(--primary);
-
-            margin-bottom: 15px;
-        }
-
-        .education-card p {
-            color: var(--text-secondary);
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
         }
 
         /* =====================================================
-           CONTACT
+           STACK
         ===================================================== */
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
 
-        .contact {
+        .stack-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px;
+        }
+
+        .stack-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+            color: var(--text);
+        }
+
+        /* =====================================================
+           CONTACT / FOOTER
+        ===================================================== */
+        .contact-box {
+            background: linear-gradient(135deg, rgba(15, 22, 35, 0.92), rgba(56, 189, 248, 0.05));
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            padding: 48px 36px;
             text-align: center;
-
-            max-width: 720px;
-
-            margin: 0 auto;
         }
 
-        .contact p {
-            color: var(--text-secondary);
-
-            margin-bottom: 28px;
+        .contact-box h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
         }
 
-        .contact-links {
+        .contact-box p {
+            color: var(--text-muted);
+            max-width: 52ch;
+            margin: 0 auto 28px;
+        }
+
+        .contact-actions {
             display: flex;
-
-            justify-content: center;
-
             flex-wrap: wrap;
-
+            justify-content: center;
             gap: 12px;
         }
 
-        /* =====================================================
-           FOOTER
-        ===================================================== */
-
         footer {
-            padding: 30px 0;
-
-            border-top:
-                1px solid var(--border);
-
-            color: var(--text-secondary);
-
-            font-size: 0.8rem;
-
+            padding: 36px 0 48px;
             text-align: center;
+            color: var(--text-soft);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
         }
 
         /* =====================================================
-           REVEAL ANIMATION
+           REVEAL ANIMATIONS
         ===================================================== */
-
         .reveal {
             opacity: 0;
-
             transform: translateY(20px);
-
-            transition:
-                opacity 0.7s ease,
-                transform 0.7s ease;
+            transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
         }
 
-        .reveal-visible {
+        .reveal.visible {
             opacity: 1;
-
             transform: translateY(0);
         }
 
         /* =====================================================
            RESPONSIVE
         ===================================================== */
-
-        @media (max-width: 850px) {
-
-            .hero-content {
-                grid-template-columns: 1fr;
-
-                gap: 40px;
+        @media (max-width: 820px) {
+            .project-card {
+                grid-column: span 12;
             }
 
-            .profile-wrapper {
-                justify-content: flex-start;
-            }
-
-            .profile-card {
-                width: 220px;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-
-                gap: 30px;
-            }
-
-            .technology-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .projects {
-                grid-template-columns: 1fr;
-            }
-
-        }
-
-        @media (max-width: 700px) {
-
-            .container {
-                width:
-                    min(calc(100% - 28px),
-                        var(--max-width));
-            }
-
-            .header-content {
-                height: 64px;
-            }
-
-            .navigation {
-                position: absolute;
-
-                top: 64px;
-                left: 0;
-
-                width: 100%;
-
+            .nav-links {
                 display: none;
-
-                flex-direction: column;
-
-                align-items: flex-start;
-
-                gap: 0;
-
-                padding: 10px 14px 18px;
-
-                background:
-                    rgba(11, 17, 32, 0.98);
-
-                border-bottom:
-                    1px solid var(--border);
-            }
-
-            .navigation-open {
-                display: flex;
-            }
-
-            .navigation a {
-                width: 100%;
-
-                padding: 12px 0;
-            }
-
-            .menu-button {
-                display: block;
             }
 
             .hero {
-                padding-top: 110px;
-
+                padding: 110px 0 72px;
                 min-height: auto;
-
-                padding-bottom: 90px;
             }
 
-            .hero h1 {
-                font-size: 3rem;
+            .contact-box {
+                padding: 36px 22px;
             }
-
-            .hero-actions {
-                flex-direction: column;
-
-                align-items: stretch;
-            }
-
-            .button {
-                width: 100%;
-            }
-
-            .section {
-                padding: 80px 0;
-            }
-
-            .profile-wrapper {
-                justify-content: center;
-            }
-
-            .profile-card {
-                width: 210px;
-            }
-
         }
 
         @media (prefers-reduced-motion: reduce) {
-
-            html {
-                scroll-behavior: auto;
-            }
-
             *,
             *::before,
             *::after {
-                transition: none !important;
-                animation: none !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
             }
 
             .reveal {
                 opacity: 1;
-
                 transform: none;
             }
-
         }
     </style>
 </head>
 
 <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- =====================================================
-         HEADER
-    ====================================================== -->
-
-    <header class="header">
-
-        <div class="container header-content">
-
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
             <a href="#inicio" class="logo">
-                Henrique<span>.</span>
+                <span class="logo-mark" aria-hidden="true"></span>
+                Henrique G. Camargo
             </a>
-
-            <nav class="navigation">
-
-                <a href="#sobre">
-                    Sobre
-                </a>
-
-                <a href="#tecnologias">
-                    Tecnologias
-                </a>
-
-                <a href="#projetos">
-                    Projetos
-                </a>
-
-                <a href="#experiencia">
-                    Experiência
-                </a>
-
-                <a href="#formacao">
-                    Formação
-                </a>
-
-                <a href="#contato">
-                    Contato
-                </a>
-
+            <nav class="nav-links" aria-label="Navegação principal">
+                <a href="#projetos">Projetos</a>
+                <a href="#trajetoria">Trajetória</a>
+                <a href="#stack">Stack</a>
+                <a href="#contato">Contato</a>
             </nav>
-
-            <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false">
-                ☰
-            </button>
-
         </div>
-
     </header>
 
-
     <main>
-
-        <!-- =================================================
-             HERO
-        ================================================== -->
-
-        <section id="inicio" class="hero">
-
-            <div class="container hero-content">
-
-                <div class="hero-text reveal">
-
-                    <span class="eyebrow">
-                        Desenvolvedor de Software
-                    </span>
-
-                    <h1>
-                        Henrique G.
-                        <span>Camargo</span>
-                    </h1>
-
-                    <p class="hero-role">
-                        JavaScript · React · Node.js · PostgreSQL
-                    </p>
-
-                    <p class="hero-description">
-                        Desenvolvedor de Software em formação,
-                        construindo aplicações web e transformando
-                        problemas reais em soluções digitais.
-                    </p>
-
-                    <div class="hero-actions">
-
-                        <a class="button button-primary" href="#projetos">
-                            Ver projetos
-                        </a>
-
-                        <a class="button button-secondary"
-                            href="https://www.linkedin.com/in/henrique-camargo-6275a6394/" target="_blank"
-                            rel="noopener noreferrer">
-                            LinkedIn
-                        </a>
-
-                        <a class="button button-secondary" href="https://github.com/henriqueptbd-cell" target="_blank"
-                            rel="noopener noreferrer">
-                            GitHub
-                        </a>
-
-                    </div>
-
+        <section class="hero" id="inicio">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="container">
+                <div class="hero-badge reveal visible">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Disponível para oportunidades Front-End & Full-Stack
+                </div>
+                <h1 class="reveal visible">
+                    Acabamento de quem projeta.<br>
+                    <span class="accent">Código de quem entrega.</span>
+                </h1>
+                <p class="hero-subtitle reveal visible">
+                    Sou Henrique G. Camargo, desenvolvedor em formação na FATEC Jacareí.
+                    Trago o olhar estético e a precisão dos <strong>móveis planejados</strong> para construir
+                    interfaces modernas e sistemas full-stack reais — como o <strong>StudioFy</strong>, já em uso por
+                    clientes.
+                </p>
+                <div class="hero-actions reveal visible">
+                    <a href="#projetos" class="btn btn-primary">Explorar projetos →</a>
+                    <a href="https://github.com/henriqueptbd-cell" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-secondary">GitHub</a>
+                    <a href="https://www.linkedin.com/in/henrique-camargo-6275a6394/" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
                 </div>
 
-
-                <div class="profile-wrapper reveal">
-
-                    <div class="profile-card">
-
-                        <img class="profile-image" src="https://avatars.githubusercontent.com/u/233653222?v=4"
-                            alt="Foto de Henrique G. Camargo">
-
-                        <div class="profile-info">
-
-                            <strong>
-                                Henrique G. Camargo
-                            </strong>
-
-                            <span>
-                                Jacareí — SP
-                            </span>
-
-                        </div>
-
+                <div class="metrics reveal visible">
+                    <div class="metric-item">
+                        <strong>StudioFy</strong>
+                        <span>SaaS multi-tenant em produção</span>
                     </div>
-
+                    <div class="metric-item">
+                        <strong>35 PRs</strong>
+                        <span>e 109 reviews como PO no EcoPulse</span>
+                    </div>
+                    <div class="metric-item">
+                        <strong>8+</strong>
+                        <span>projetos reais e acadêmicos públicos</span>
+                    </div>
+                    <div class="metric-item">
+                        <strong>2026–2028</strong>
+                        <span>DSM na FATEC Jacareí</span>
+                    </div>
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- =================================================
-             SOBRE
-        ================================================== -->
-
-        <section id="sobre" class="section">
-
+        <section id="projetos">
             <div class="container">
-
                 <div class="section-header reveal">
-
-                    <span class="section-label">
-                        Sobre mim
-                    </span>
-
-                    <h2>
-                        Da experiência de negócio
-                        para o desenvolvimento de software.
-                    </h2>
-
-                </div>
-
-
-                <div class="about-grid">
-
-                    <div class="about-text reveal">
-
-                        <p>
-                            Sou <strong>Desenvolvedor de Software
-                                em formação</strong>, com foco no
-                            ecossistema JavaScript e no desenvolvimento
-                            de aplicações web utilizando React e Node.js.
-                        </p>
-
-                        <p>
-                            Tenho mais de uma década de experiência
-                            profissional em diferentes áreas,
-                            incluindo administração, atendimento ao
-                            cliente, compras e controle de estoque.
-                        </p>
-
-                        <p>
-                            Em 2020, fundei minha própria marcenaria,
-                            construindo o negócio desde sua estruturação
-                            inicial. Essa experiência me proporcionou
-                            contato direto com clientes, fornecedores,
-                            planejamento, processos, gestão e,
-                            principalmente, identificação e resolução
-                            de problemas reais.
-                        </p>
-
-                        <p>
-                            Em 2026, retomei minha formação acadêmica
-                            na área de tecnologia por meio da
-                            <strong>Graduação Tecnológica em
-                                Desenvolvimento de Software
-                                Multiplataforma na FATEC</strong>.
-                        </p>
-
-                        <p>
-                            Hoje direciono essa experiência para o
-                            desenvolvimento de software, criando
-                            projetos próprios e acadêmicos enquanto
-                            construo minha carreira profissional na
-                            área de tecnologia.
-                        </p>
-
-                    </div>
-
-
-                    <div class="about-highlight reveal">
-
-                        <strong>
-                            Como penso meus projetos
-                        </strong>
-
-                        <p>
-                            Minha experiência profissional me ensinou
-                            a começar pelo problema antes de pensar
-                            na solução.
-                        </p>
-
-                        <p style="margin-top: 14px;">
-                            Procuro entender o contexto, identificar
-                            oportunidades de melhoria e então utilizar
-                            tecnologia para criar soluções úteis,
-                            simples e sustentáveis.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             TECNOLOGIAS
-        ================================================== -->
-
-        <section id="tecnologias" class="section section-alt">
-
-            <div class="container">
-
-                <div class="section-header reveal">
-
-                    <span class="section-label">
-                        Tecnologias
-                    </span>
-
-                    <h2>
-                        Ferramentas que fazem parte
-                        da minha jornada.
-                    </h2>
-
-                    <p class="section-intro">
-                        Tecnologias que utilizo em projetos
-                        próprios, acadêmicos e nos meus estudos.
+                    <span class="eyebrow">Portfólio</span>
+                    <h2>Projetos selecionados</h2>
+                    <p>
+                        Experiências profissionais, acadêmicas e autorais que mostram na prática como
+                        transformo problemas reais em interfaces bem-feitas e software confiável.
                     </p>
-
                 </div>
 
-
-                <div class="technology-grid">
-
-                    <article class="technology-card reveal">
-
-                        <h3>
-                            Frontend
-                        </h3>
-
-                        <div class="technology-list">
-
-                            <span class="technology-tag">
-                                JavaScript
-                            </span>
-
-                            <span class="technology-tag">
-                                TypeScript
-                            </span>
-
-                            <span class="technology-tag">
-                                React
-                            </span>
-
-                            <span class="technology-tag">
-                                HTML5
-                            </span>
-
-                            <span class="technology-tag">
-                                CSS3
-                            </span>
-
-                            <span class="technology-tag">
-                                Vite
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="technology-card reveal">
-
-                        <h3>
-                            Backend
-                        </h3>
-
-                        <div class="technology-list">
-
-                            <span class="technology-tag">
-                                Node.js
-                            </span>
-
-                            <span class="technology-tag">
-                                Express
-                            </span>
-
-                            <span class="technology-tag">
-                                APIs REST
-                            </span>
-
-                            <span class="technology-tag">
-                                JWT
-                            </span>
-
-                            <span class="technology-tag">
-                                Middleware
-                            </span>
-
-                            <span class="technology-tag">
-                                JSON
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="technology-card reveal">
-
-                        <h3>
-                            Dados & Ferramentas
-                        </h3>
-
-                        <div class="technology-list">
-
-                            <span class="technology-tag">
-                                PostgreSQL
-                            </span>
-
-                            <span class="technology-tag">
-                                Firebase
-                            </span>
-
-                            <span class="technology-tag">
-                                Git
-                            </span>
-
-                            <span class="technology-tag">
-                                GitHub
-                            </span>
-
-                            <span class="technology-tag">
-                                Docker
-                            </span>
-
-                            <span class="technology-tag">
-                                VS Code
-                            </span>
-
-                            <span class="technology-tag">
-                                Vercel
-                            </span>
-
-                        </div>
-
-                    </article>
-
+                <div class="filters reveal" role="tablist" aria-label="Filtrar projetos">
+                    <button class="filter-btn active" data-filter="all" type="button">Todos</button>
+                    <button class="filter-btn" data-filter="profissional" type="button">Profissionais</button>
+                    <button class="filter-btn" data-filter="academico" type="button">Acadêmicos</button>
+                    <button class="filter-btn" data-filter="pessoal" type="button">Pessoais & Automação</button>
                 </div>
 
-            </div>
+                <div class="projects-grid">
+                    <!-- StudioFy (FEATURED) -->
+                    <article class="project-card featured reveal" data-category="profissional">
+                        <div class="card-top">
+                            <span class="pill pill-prod">Em produção · Profissional</span>
+                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-soft);">2026</span>
+                        </div>
+                        <h3>StudioFy — Plataforma SaaS de Agendamento</h3>
+                        <p>
+                            Plataforma multi-tenant para salões de beleza, barbearias e clínicas de estética,
+                            já utilizada por clientes reais. Foco em agendamento zero atrito (sem cadastro ou
+                            senha, minimização de dados LGPD), isolamento multi-tenant com Row Level Security
+                            (RLS) no PostgreSQL e painel completo de gestão.
+                        </p>
+                        <ul class="tags">
+                            <li>React</li>
+                            <li>TypeScript</li>
+                            <li>Tailwind CSS</li>
+                            <li>TanStack Query</li>
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>PostgreSQL (RLS)</li>
+                            <li>Drizzle ORM</li>
+                            <li>Zod</li>
+                            <li>Vitest</li>
+                        </ul>
+                        <div class="card-links">
+                            <a href="https://github.com/henriqueptbd-cell/StudioFy" target="_blank"
+                                rel="noopener noreferrer">Ver repositório →</a>
+                        </div>
+                    </article>
 
-        </section>
-
-
-        <!-- =================================================
-             PROJETOS
-        ================================================== -->
-
-        <section id="projetos" class="section">
-
-            <div class="container">
-
-                <div class="section-header reveal">
-
-                    <span class="section-label">
-                        Projetos
-                    </span>
-
-                    <h2>
-                        Software aplicado a problemas reais.
-                    </h2>
-
-                    <p class="section-intro">
-                        Alguns dos projetos que representam minha
-                        evolução acadêmica e prática como desenvolvedor.
-                    </p>
-
-                </div>
-
-
-                <div class="projects">
+                    <!-- EcoPulse -->
+                    <article class="project-card reveal" data-category="academico">
+                        <div class="card-top">
+                            <span class="pill pill-acad">Acadêmico · Product Owner</span>
+                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-soft);">2º Sem · 2026</span>
+                        </div>
+                        <h3>EcoPulse — GreenOps</h3>
+                        <p>
+                            Plataforma que mede a pegada de carbono de aplicações. Atuei como Product Owner
+                            e desenvolvedor full-stack, liderando backlog, interface e revisões de código
+                            (35 PRs e 109 reviews).
+                        </p>
+                        <ul class="tags">
+                            <li>React</li>
+                            <li>TypeScript</li>
+                            <li>Node.js</li>
+                            <li>PostgreSQL</li>
+                            <li>Scrum</li>
+                        </ul>
+                        <div class="card-links">
+                            <a href="https://github.com/DEVassos/ecopulse-app" target="_blank"
+                                rel="noopener noreferrer">Aplicação →</a>
+                            <a class="secondary-link" href="https://github.com/DEVassos/ecopulse-desafio"
+                                target="_blank" rel="noopener noreferrer">Desafio</a>
+                            <a class="secondary-link" href="https://github.com/DEVassos/ecopulse-video"
+                                target="_blank" rel="noopener noreferrer">Vídeo</a>
+                        </div>
+                    </article>
 
                     <!-- SysConfec -->
-
-                    <article class="project-card reveal">
-
-                        <span class="project-type">
-                            Projeto pessoal · Full-Stack
-                        </span>
-
-                        <h3>
-                            SysConfec
-                        </h3>
-
+                    <article class="project-card reveal" data-category="profissional">
+                        <div class="card-top">
+                            <span class="pill pill-prof">Profissional</span>
+                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-soft);">2026</span>
+                        </div>
+                        <h3>SysConfec</h3>
                         <p>
-                            Sistema web de gestão para confecções
-                            de uniformes e artigos esportivos,
-                            centralizando clientes, pedidos,
-                            produção e acompanhamento.
+                            Sistema web full-stack de gestão para confecções de uniformes e artigos esportivos:
+                            pedidos, acompanhamento de produção, consulta pública, geração de orçamentos em PDF
+                            e controle de acesso por função.
                         </p>
-
-                        <div class="project-stack">
-
-                            <span>React</span>
-                            <span>Vite</span>
-                            <span>Node.js</span>
-                            <span>Express</span>
-                            <span>PostgreSQL</span>
-                            <span>JWT</span>
-
-                        </div>
-
-                        <div class="project-links">
-
+                        <ul class="tags">
+                            <li>React</li>
+                            <li>Vite</li>
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>PostgreSQL</li>
+                            <li>JWT</li>
+                        </ul>
+                        <div class="card-links">
                             <a href="https://github.com/henriqueptbd-cell/SysConfec" target="_blank"
-                                rel="noopener noreferrer">
-                                GitHub →
-                            </a>
-
+                                rel="noopener noreferrer">Ver repositório →</a>
                         </div>
-
                     </article>
-
 
                     <!-- ScrumFlow -->
-
-                    <article class="project-card reveal">
-
-                        <span class="project-type">
-                            Projeto acadêmico · FATEC
-                        </span>
-
-                        <h3>
-                            ScrumFlow
-                        </h3>
-
-                        <p>
-                            Portal de certificação em metodologias
-                            ágeis desenvolvido em equipe durante
-                            o primeiro semestre da graduação na FATEC.
-                        </p>
-
-                        <div class="project-stack">
-
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>Node.js</span>
-                            <span>Express</span>
-                            <span>PostgreSQL</span>
-                            <span>JWT</span>
-
+                    <article class="project-card reveal" data-category="academico">
+                        <div class="card-top">
+                            <span class="pill pill-acad">Acadêmico</span>
+                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-soft);">1º Sem · 2026</span>
                         </div>
-
-                        <div class="project-links">
-
+                        <h3>ScrumFlow — Certificação Ágil</h3>
+                        <p>
+                            Portal de certificação em metodologias ágeis com autenticação por CPF/JWT, módulos
+                            progressivos, controle de tentativas, painel administrativo e emissão de
+                            certificados digitais validados por hash.
+                        </p>
+                        <ul class="tags">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>PostgreSQL</li>
+                        </ul>
+                        <div class="card-links">
                             <a href="https://github.com/DEVassos/scrum-flow-abp" target="_blank"
-                                rel="noopener noreferrer">
-                                GitHub →
-                            </a>
-
+                                rel="noopener noreferrer">Ver repositório →</a>
                         </div>
-
                     </article>
 
-
-                    <!-- Simulador -->
-
-                    <article class="project-card reveal">
-
-                        <span class="project-type">
-                            Projeto pessoal
-                        </span>
-
-                        <h3>
-                            Plataforma de Simulados
-                        </h3>
-
-                        <p>
-                            Aplicação web para realização de
-                            simulados, com questões organizadas
-                            por disciplinas, correção automática
-                            e acompanhamento de desempenho.
-                        </p>
-
-                        <div class="project-stack">
-
-                            <span>JavaScript</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>Node.js</span>
-                            <span>JSON</span>
-
+                    <!-- NFT Marketplace -->
+                    <article class="project-card reveal" data-category="pessoal">
+                        <div class="card-top">
+                            <span class="pill pill-pers">Pessoal · Front-End</span>
+                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-soft);">2026</span>
                         </div>
+                        <h3>NFT Marketplace Challenge</h3>
+                        <p>
+                            Plataforma front-end completa desenvolvida com foco em resiliência, gestão de estado
+                            assíncrono e integração de dados em tempo real.
+                        </p>
+                        <ul class="tags">
+                            <li>TypeScript</li>
+                            <li>React</li>
+                            <li>Async State</li>
+                        </ul>
+                        <div class="card-links">
+                            <a href="https://github.com/henriqueptbd-cell/NFT-Marketplace-Challenge" target="_blank"
+                                rel="noopener noreferrer">Ver repositório →</a>
+                        </div>
+                    </article>
 
-                        <div class="project-links">
+                    <!-- Converter SCT -->
+                    <article class="project-card reveal" data-category="pessoal">
+                        <div class="card-top">
+                            <span class="pill pill-pers">Automação Real</span>
+                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-soft);">2026</span>
+                        </div>
+                        <h3>Converter SCT</h3>
+                        <p>
+                            Ferramenta criada para resolver uma dor real da minha marcenaria: converte listas
+                            de peças exportadas do Promob para o formato <code>.sct</code> do SketchCut direto
+                            no navegador.
+                        </p>
+                        <ul class="tags">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                        </ul>
+                        <div class="card-links">
+                            <a href="https://converter-sct.vercel.app/" target="_blank"
+                                rel="noopener noreferrer">Acessar demo →</a>
+                            <a class="secondary-link" href="https://github.com/henriqueptbd-cell/converter-sct"
+                                target="_blank" rel="noopener noreferrer">Repositório</a>
+                        </div>
+                    </article>
 
+                    <!-- Study Tracker -->
+                    <article class="project-card reveal" data-category="pessoal">
+                        <div class="card-top">
+                            <span class="pill pill-pers">Pessoal</span>
+                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-soft);">2026</span>
+                        </div>
+                        <h3>Study Tracker</h3>
+                        <p>
+                            Aplicação para organizar disciplinas, tópicos e progresso de estudos durante a
+                            graduação na FATEC.
+                        </p>
+                        <ul class="tags">
+                            <li>JavaScript</li>
+                            <li>Web</li>
+                        </ul>
+                        <div class="card-links">
+                            <a href="https://github.com/henriqueptbd-cell/study-tracker" target="_blank"
+                                rel="noopener noreferrer">Ver repositório →</a>
+                        </div>
+                    </article>
+
+                    <!-- Simulador de Provas -->
+                    <article class="project-card reveal" data-category="pessoal">
+                        <div class="card-top">
+                            <span class="pill pill-pers">Pessoal</span>
+                            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-soft);">2026</span>
+                        </div>
+                        <h3>Simulador de Provas</h3>
+                        <p>
+                            Plataforma de simulados online com questões organizadas por disciplinas, correção
+                            automática e acompanhamento de desempenho.
+                        </p>
+                        <ul class="tags">
+                            <li>JavaScript</li>
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>Node.js</li>
+                        </ul>
+                        <div class="card-links">
                             <a href="https://github.com/henriqueptbd-cell/Simulador-Provas" target="_blank"
-                                rel="noopener noreferrer">
-                                GitHub →
-                            </a>
-
+                                rel="noopener noreferrer">Ver repositório →</a>
                         </div>
-
                     </article>
-
-
-                    <!-- Converter -->
-
-                    <article class="project-card reveal">
-
-                        <span class="project-type">
-                            Projeto pessoal · Automação
-                        </span>
-
-                        <h3>
-                            Converter SCT
-                        </h3>
-
-                        <p>
-                            Ferramenta criada a partir de uma
-                            necessidade real da marcenaria para
-                            converter listas exportadas pelo
-                            Promob para o formato utilizado pelo
-                            SketchCut.
-                        </p>
-
-                        <div class="project-stack">
-
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JavaScript</span>
-
-                        </div>
-
-                        <div class="project-links">
-
-                            <a href="https://github.com/henriqueptbd-cell/converter-sct" target="_blank"
-                                rel="noopener noreferrer">
-                                GitHub →
-                            </a>
-
-                            <a href="https://converter-sct.vercel.app/" target="_blank" rel="noopener noreferrer">
-                                Aplicação →
-                            </a>
-
-                        </div>
-
-                    </article>
-
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- =================================================
-             EXPERIÊNCIA
-        ================================================== -->
-
-        <section id="experiencia" class="section section-alt">
-
+        <section id="trajetoria">
             <div class="container">
-
                 <div class="section-header reveal">
-
-                    <span class="section-label">
-                        Experiência
-                    </span>
-
-                    <h2>
-                        Experiência profissional
-                        que trouxe para a tecnologia.
-                    </h2>
-
+                    <span class="eyebrow">Trajetória</span>
+                    <h2>Do planejamento ao código</h2>
+                    <p>
+                        Como a experiência empreendedora em móveis planejados moldou minha disciplina de
+                        produto, estética e entrega em software.
+                    </p>
                 </div>
-
 
                 <div class="timeline">
-
-                    <!-- HC -->
-
-                    <article class="timeline-item reveal">
-
-                        <div class="timeline-date">
-                            2020 — Atual
-                        </div>
-
-                        <h3>
-                            HC Marcenaria
-                        </h3>
-
-                        <div class="timeline-role">
-                            Fundador e Administrador · Jacareí — SP
-                        </div>
-
+                    <div class="timeline-item reveal">
+                        <span class="timeline-year">2020 — Atual</span>
+                        <h3>HC Marcenaria (Fundador & Gestão)</h3>
                         <p>
-                            Criação e desenvolvimento do negócio
-                            desde sua estruturação inicial,
-                            atuando em fabricação, atendimento,
-                            planejamento, compras, fornecedores,
-                            processos administrativos e gestão.
-                            Também desenvolvi ferramentas digitais
-                            para solucionar necessidades reais
-                            da operação.
+                            Construí meu próprio negócio de móveis planejados: atendimento, orçamento,
+                            planejamento de produção e acabamento fino. Foi ali que desenvolvi olhar crítico
+                            para proporção, detalhe e experiência do cliente.
                         </p>
-
-                    </article>
-
-
-                    <!-- Auto Nova -->
-
-                    <article class="timeline-item reveal">
-
-                        <div class="timeline-date">
-                            2019 — 2020
-                        </div>
-
-                        <h3>
-                            Auto Nova
-                        </h3>
-
-                        <div class="timeline-role">
-                            Área Administrativa · Jacareí — SP
-                        </div>
-
+                    </div>
+                    <div class="timeline-item reveal">
+                        <span class="timeline-year">Início de 2026</span>
+                        <h3>FATEC Jacareí · Converter SCT, SysConfec & ScrumFlow</h3>
                         <p>
-                            Atendimento a clientes, acompanhamento
-                            de serviços, compras, fornecedores,
-                            controle de estoque e organização
-                            dos processos administrativos.
+                            Ingressei em Desenvolvimento de Software Multiplataforma, automatizei meu próprio
+                            fluxo de marcenaria com o <strong>Converter SCT</strong>, criei o
+                            <strong>SysConfec</strong> (também utilizado por clientes reais) e atuei no
+                            front-end e integração do <strong>ScrumFlow</strong>.
                         </p>
-
-                    </article>
-
-
-                    <!-- Performance -->
-
-                    <article class="timeline-item reveal">
-
-                        <div class="timeline-date">
-                            2014 — 2019
-                        </div>
-
-                        <h3>
-                            Performance Car
-                        </h3>
-
-                        <div class="timeline-role">
-                            Área Administrativa · Jacareí — SP
-                        </div>
-
+                    </div>
+                    <div class="timeline-item reveal">
+                        <span class="timeline-year">2º Semestre de 2026</span>
+                        <h3>Product Owner no EcoPulse</h3>
                         <p>
-                            Atendimento ao cliente, organização
-                            administrativa, compras, cotação de
-                            peças, controle de estoque e
-                            acompanhamento de reposições.
+                            Liderei o produto GreenOps <strong>EcoPulse</strong> unindo gestão de backlog com
+                            mão na massa no código: 35 pull requests e 109 revisões ao longo do semestre.
                         </p>
-
-                    </article>
-
+                    </div>
+                    <div class="timeline-item reveal">
+                        <span class="timeline-year">Dezembro de 2026</span>
+                        <h3>StudioFy em produção</h3>
+                        <p>
+                            Lancei o <strong>StudioFy</strong>, SaaS multi-tenant de agendamento com
+                            clientes reais, Drizzle ORM, Row Level Security no PostgreSQL e testes
+                            automatizados.
+                        </p>
+                    </div>
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- =================================================
-             FORMAÇÃO
-        ================================================== -->
-
-        <section id="formacao" class="section">
-
+        <section id="stack">
             <div class="container">
-
                 <div class="section-header reveal">
-
-                    <span class="section-label">
-                        Formação
-                    </span>
-
-                    <h2>
-                        Formação acadêmica
-                    </h2>
-
+                    <span class="eyebrow">Ferramentas</span>
+                    <h2>Stack & Especialidades</h2>
                 </div>
 
-
-                <div class="education-card reveal">
-
-                    <h3>
-                        Desenvolvimento de Software Multiplataforma
-                    </h3>
-
-                    <div class="institution">
-                        FATEC — Faculdade de Tecnologia
-                        do Estado de São Paulo
+                <div class="stack-grid">
+                    <div class="stack-card reveal">
+                        <h3>Front-End & UI</h3>
+                        <ul class="tags">
+                            <li>React</li>
+                            <li>TypeScript</li>
+                            <li>JavaScript</li>
+                            <li>Tailwind CSS</li>
+                            <li>TanStack Query</li>
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>Design Responsivo</li>
+                        </ul>
                     </div>
-
-                    <p>
-                        Graduação Tecnológica · 2026 — 2028
-                    </p>
-
-                    <p>
-                        Em andamento · Conclusão prevista para
-                        <strong>
-                            dezembro de 2028
-                        </strong>.
-                    </p>
-
+                    <div class="stack-card reveal">
+                        <h3>Back-End & Dados</h3>
+                        <ul class="tags">
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>PostgreSQL (RLS)</li>
+                            <li>Drizzle ORM</li>
+                            <li>Zod</li>
+                            <li>JWT</li>
+                            <li>REST APIs</li>
+                            <li>Firebase</li>
+                        </ul>
+                    </div>
+                    <div class="stack-card reveal">
+                        <h3>Qualidade & Processo</h3>
+                        <ul class="tags">
+                            <li>Vitest</li>
+                            <li>Supertest</li>
+                            <li>Git & GitHub</li>
+                            <li>Docker</li>
+                            <li>Vercel</li>
+                            <li>Render</li>
+                            <li>Scrum</li>
+                            <li>Product Ownership</li>
+                        </ul>
+                    </div>
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- =================================================
-             CONTATO
-        ================================================== -->
-
-        <section id="contato" class="section section-alt">
-
+        <section id="contato">
             <div class="container">
-
-                <div class="contact reveal">
-
-                    <span class="section-label">
-                        Contato
-                    </span>
-
-                    <h2>
-                        Vamos conversar?
-                    </h2>
-
+                <div class="contact-box reveal">
+                    <h2>Vamos construir algo bem-feito?</h2>
                     <p>
-                        Estou buscando minha primeira oportunidade
-                        profissional na área de desenvolvimento
-                        de software e aberto a novos projetos,
-                        experiências e conexões profissionais.
+                        Estou aberto a oportunidades como Desenvolvedor Front-End ou Full-Stack (estágio
+                        ou júnior), além de projetos onde estética e engenharia caminhem juntas.
                     </p>
-
-
-                    <div class="contact-links">
-
-                        <a class="button button-primary" href="https://www.linkedin.com/in/henrique-camargo-6275a6394/"
-                            target="_blank" rel="noopener noreferrer">
-                            LinkedIn
-                        </a>
-
-                        <a class="button button-secondary" href="https://github.com/henriqueptbd-cell" target="_blank"
-                            rel="noopener noreferrer">
-                            GitHub
-                        </a>
-
+                    <div class="contact-actions">
+                        <a href="mailto:henriqueptbd@gmail.com" class="btn btn-primary">Enviar e-mail →</a>
+                        <a href="https://www.linkedin.com/in/henrique-camargo-6275a6394/" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+                        <a href="https://github.com/henriqueptbd-cell" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-secondary">GitHub</a>
+                        <a href="https://fatec-jacarei-dsm-portfolio.github.io/ra2581392613019/" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-secondary">Portfólio FATEC</a>
                     </div>
-
                 </div>
-
             </div>
-
         </section>
-
     </main>
 
-
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
-
     <footer>
-
         <div class="container">
-
-            <p>
-                © <span id="current-year"></span>
-                Henrique G. Camargo.
-                Desenvolvedor de Software em formação.
-            </p>
-
+            © <span id="year">2026</span> Henrique G. Camargo · Projetado com atenção aos detalhes.
         </div>
-
     </footer>
 
-
-    <!-- =====================================================
-         JAVASCRIPT
-    ====================================================== -->
-
     <script>
+        // Scroll progress & glass navbar
+        const progressBar = document.getElementById('scroll-progress');
+        const navbar = document.getElementById('navbar');
 
-        /* =====================================================
-           HEADER AO ROLAR
-        ===================================================== */
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = `${progress}%`;
+            navbar.classList.toggle('scrolled', scrollTop > 24);
+        }, { passive: true });
 
-        const header =
-            document.querySelector(".header");
+        // Dynamic year
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-        function updateHeader() {
+        // Category filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
 
-            if (!header) {
-                return;
-            }
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterButtons.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
 
-            if (window.scrollY > 30) {
+                projectCards.forEach((card) => {
+                    const match = filter === 'all' || card.dataset.category === filter;
+                    card.classList.toggle('hidden', !match);
+                    if (match) card.classList.add('visible');
+                });
+            });
+        });
 
-                header.classList.add(
-                    "header-scrolled"
-                );
+        // Subtle hover spotlight tracking
+        projectCards.forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            });
+        });
 
-            } else {
-
-                header.classList.remove(
-                    "header-scrolled"
-                );
-
-            }
-
-        }
-
-        window.addEventListener(
-            "scroll",
-            updateHeader
-        );
-
-        updateHeader();
-
-
-        /* =====================================================
-           MENU MOBILE
-        ===================================================== */
-
-        const menuButton =
-            document.querySelector(".menu-button");
-
-        const navigation =
-            document.querySelector(".navigation");
-
-
-        if (menuButton && navigation) {
-
-            menuButton.addEventListener(
-                "click",
-                () => {
-
-                    navigation.classList.toggle(
-                        "navigation-open"
-                    );
-
-                    const isOpen =
-                        navigation.classList.contains(
-                            "navigation-open"
-                        );
-
-                    menuButton.setAttribute(
-                        "aria-expanded",
-                        isOpen
-                    );
-
-                    menuButton.setAttribute(
-                        "aria-label",
-                        isOpen
-                            ? "Fechar menu"
-                            : "Abrir menu"
-                    );
-
-                }
-            );
-
-
-            const navigationLinks =
-                navigation.querySelectorAll("a");
-
-
-            navigationLinks.forEach(
-                link => {
-
-                    link.addEventListener(
-                        "click",
-                        () => {
-
-                            navigation.classList.remove(
-                                "navigation-open"
-                            );
-
-                            menuButton.setAttribute(
-                                "aria-expanded",
-                                "false"
-                            );
-
-                            menuButton.setAttribute(
-                                "aria-label",
-                                "Abrir menu"
-                            );
-
-                        }
-                    );
-
-                }
-            );
-
-        }
-
-
-        /* =====================================================
-           ANIMAÇÕES
-        ===================================================== */
-
-        const revealElements =
-            document.querySelectorAll(".reveal");
-
-
-        if (
-            revealElements.length > 0 &&
-            "IntersectionObserver" in window
-        ) {
-
-            const observer =
-                new IntersectionObserver(
-                    entries => {
-
-                        entries.forEach(
-                            entry => {
-
-                                if (
-                                    entry.isIntersecting
-                                ) {
-
-                                    entry.target.classList.add(
-                                        "reveal-visible"
-                                    );
-
-                                    observer.unobserve(
-                                        entry.target
-                                    );
-
-                                }
-
-                            }
-                        );
-
-                    },
-                    {
-                        threshold: 0.1
+        // Scroll reveal with IntersectionObserver
+        const reveals = document.querySelectorAll('.reveal:not(.visible)');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
                     }
-                );
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-
-            revealElements.forEach(
-                element => {
-
-                    observer.observe(element);
-
-                }
-            );
-
+            reveals.forEach((el) => observer.observe(el));
         } else {
-
-            revealElements.forEach(
-                element => {
-
-                    element.classList.add(
-                        "reveal-visible"
-                    );
-
-                }
-            );
-
+            reveals.forEach((el) => el.classList.add('visible'));
         }
-
-
-        /* =====================================================
-           ANO AUTOMÁTICO
-        ===================================================== */
-
-        const currentYear =
-            document.querySelector(
-                "#current-year"
-            );
-
-
-        if (currentYear) {
-
-            currentYear.textContent =
-                new Date().getFullYear();
-
-        }
-
     </script>
-
 </body>
 
 </html>
